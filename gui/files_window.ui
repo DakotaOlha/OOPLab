@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FilesWindow</class>
+ <widget class="QWidget" name="FilesWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1000</width><height>600</height></rect></property>
+  <property name="minimumSize"><size><width>860</width><height>520</height></size></property>
+  <property name="windowTitle"><string>Файли продуктів</string></property>
+  <layout class="QVBoxLayout" name="root_layout" stretch="0,1,0">
+   <property name="spacing"><number>14</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <item>
+    <layout class="QVBoxLayout" name="header_layout">
+     <property name="spacing"><number>4</number></property>
+     <item>
+      <widget class="QLabel" name="title_label">
+       <property name="text"><string>Файли продуктів</string></property>
+       <property name="role" stdset="0"><string notr="true">title</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="subtitle_label">
+       <property name="text"><string>Запис і читання продуктів (WriteProduct, ReadProduct, Service). Помилки FileError показуються з причиною.</string></property>
+       <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+       <property name="wordWrap"><bool>true</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="content_layout" stretch="0,1">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <widget class="QFrame" name="product_card">
+       <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+       <property name="role" stdset="0"><string notr="true">card</string></property>
+       <property name="minimumSize"><size><width>360</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>360</width><height>16777215</height></size></property>
+       <layout class="QVBoxLayout" name="product_layout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>16</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>16</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="product_title">
+          <property name="text"><string>Продукт</string></property>
+          <property name="role" stdset="0"><string notr="true">section</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="product_combo">
+          <property name="toolTip"><string>Продукт, з яким працюють операції з файлом</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="product_hint">
+          <property name="text"><string></string></property>
+          <property name="role" stdset="0"><string notr="true">hint</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="file_title">
+          <property name="text"><string>Файл</string></property>
+          <property name="role" stdset="0"><string notr="true">section</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="file_path_label">
+          <property name="text"><string>Файл ще не вибрано</string></property>
+          <property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property>
+          <property name="role" stdset="0"><string notr="true">hint</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="load_button">
+          <property name="text"><string>Завантажити з файлу…</string></property>
+          <property name="role" stdset="0"><string notr="true">secondary</string></property>
+          <property name="toolTip"><string>ReadProduct: прочитати поля вибраного продукту з файлу (Ctrl+O)</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="service_button">
+          <property name="text"><string>Service(): записати й прочитати…</string></property>
+          <property name="role" stdset="0"><string notr="true">secondary</string></property>
+          <property name="toolTip"><string>Service: Write() у файл і Read() назад у той самий продукт</string></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="v_spacer_18">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="content_card">
+       <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+       <property name="role" stdset="0"><string notr="true">card</string></property>
+       <layout class="QVBoxLayout" name="file_content_layout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>16</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>16</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="content_title">
+          <property name="text"><string>Вміст файлу</string></property>
+          <property name="role" stdset="0"><string notr="true">section</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="file_content_text">
+          <property name="readOnly"><bool>true</bool></property>
+          <property name="role" stdset="0"><string notr="true">output</string></property>
+          <property name="placeholderText"><string>Тут з'явиться вміст збереженого або прочитаного файлу</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="result_label">
+          <property name="text"><string></string></property>
+          <property name="role" stdset="0"><string notr="true">result</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bottom_layout">
+     <property name="spacing"><number>10</number></property>
+     <item>
+      <spacer name="h_spacer_19">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="close_button">
+       <property name="text"><string>Закрити</string></property>
+       <property name="role" stdset="0"><string notr="true">secondary</string></property>
+       <property name="toolTip"><string>Закрити вікно (Esc)</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="save_button">
+       <property name="text"><string>Зберегти у файл…</string></property>
+       <property name="role" stdset="0"><string notr="true">primary</string></property>
+       <property name="toolTip"><string>WriteProduct: записати поля продукту у файл (Ctrl+S)</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>product_combo</tabstop>
+  <tabstop>load_button</tabstop>
+  <tabstop>service_button</tabstop>
+  <tabstop>file_content_text</tabstop>
+  <tabstop>close_button</tabstop>
+  <tabstop>save_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

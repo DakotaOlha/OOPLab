@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AdministratorWindow</class>
+ <widget class="QWidget" name="AdministratorWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1060</width><height>600</height></rect></property>
+  <property name="minimumSize"><size><width>920</width><height>520</height></size></property>
+  <property name="windowTitle"><string>Адміністратор</string></property>
+  <layout class="QVBoxLayout" name="root_layout" stretch="0,1,0">
+   <property name="spacing"><number>14</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <item>
+    <layout class="QVBoxLayout" name="header_layout">
+     <property name="spacing"><number>4</number></property>
+     <item>
+      <widget class="QLabel" name="title_label">
+       <property name="text"><string>Адміністратор</string></property>
+       <property name="role" stdset="0"><string notr="true">title</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="subtitle_label">
+       <property name="text"><string>Адміністратор обслуговує клієнтів (агрегація Client*): розглядає запити на зміну ліміту і перевіряє картки.</string></property>
+       <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+       <property name="wordWrap"><bool>true</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="content_layout" stretch="0,1">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <widget class="QFrame" name="request_card">
+       <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+       <property name="role" stdset="0"><string notr="true">card</string></property>
+       <property name="minimumSize"><size><width>420</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>420</width><height>16777215</height></size></property>
+       <layout class="QVBoxLayout" name="request_layout">
+        <property name="spacing"><number>12</number></property>
+        <property name="leftMargin"><number>16</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>16</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="request_title">
+          <property name="text"><string>Запит на зміну кредитного ліміту</string></property>
+          <property name="role" stdset="0"><string notr="true">section</string></property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QFormLayout" name="request_form">
+          <property name="horizontalSpacing"><number>10</number></property>
+          <property name="verticalSpacing"><number>10</number></property>
+          <property name="labelAlignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="client_caption">
+            <property name="text"><string>Клієнт:</string></property>
+            <property name="buddy"><cstring>client_combo</cstring></property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="client_combo">
+            <property name="toolTip"><string>Клієнт, який подає запит</string></property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="current_limit_caption">
+            <property name="text"><string>Поточний ліміт:</string></property>
+            <property name="buddy"><cstring>current_limit_value</cstring></property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLabel" name="current_limit_value">
+            <property name="text"><string>—</string></property>
+            <property name="role" stdset="0"><string notr="true">value</string></property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="account_caption">
+            <property name="text"><string>Кошти на рахунку:</string></property>
+            <property name="buddy"><cstring>account_value</cstring></property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLabel" name="account_value">
+            <property name="text"><string>—</string></property>
+            <property name="role" stdset="0"><string notr="true">value</string></property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="card_state_caption">
+            <property name="text"><string>Стан картки:</string></property>
+            <property name="buddy"><cstring>card_state_value</cstring></property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QLabel" name="card_state_value">
+            <property name="text"><string>—</string></property>
+            <property name="role" stdset="0"><string notr="true">value</string></property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="new_limit_caption">
+            <property name="text"><string>Новий ліміт:</string></property>
+            <property name="buddy"><cstring>new_limit_spin</cstring></property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QDoubleSpinBox" name="new_limit_spin">
+            <property name="decimals"><number>2</number></property>
+            <property name="minimum"><double>0.0</double></property>
+            <property name="maximum"><double>1000000.0</double></property>
+            <property name="singleStep"><double>1000.0</double></property>
+            <property name="value"><double>0.0</double></property>
+            <property name="suffix"><string> грн</string></property>
+            <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+            <property name="groupSeparatorShown"><bool>true</bool></property>
+            <property name="toolTip"><string>Бажаний кредитний ліміт картки</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="rule_label">
+          <property name="text"><string>Зменшення ліміту затверджується завжди. Збільшення – якщо картка не заблокована і на рахунку є щонайменше 20 % нового ліміту.</string></property>
+          <property name="role" stdset="0"><string notr="true">hint</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="result_label">
+          <property name="text"><string></string></property>
+          <property name="role" stdset="0"><string notr="true">result</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="v_spacer_13">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="cards_card">
+       <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+       <property name="role" stdset="0"><string notr="true">card</string></property>
+       <layout class="QVBoxLayout" name="cards_layout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>16</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>16</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="cards_title">
+          <property name="text"><string>Картки клієнтів (CheckAllCards)</string></property>
+          <property name="role" stdset="0"><string notr="true">section</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="cards_table">
+          <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+          <property name="showGrid"><bool>false</bool></property>
+          <property name="wordWrap"><bool>false</bool></property>
+          <property name="cornerButtonEnabled"><bool>false</bool></property>
+          <property name="toolTip"><string>Картки всіх клієнтів, яких обслуговує адміністратор</string></property>
+          <column>
+           <property name="text"><string>Клієнт</string></property>
+          </column>
+          <column>
+           <property name="text"><string>Картка</string></property>
+          </column>
+          <column>
+           <property name="text"><string>Баланс, грн</string></property>
+          </column>
+          <column>
+           <property name="text"><string>Ліміт, грн</string></property>
+          </column>
+          <column>
+           <property name="text"><string>Стан</string></property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="check_layout">
+          <property name="spacing"><number>10</number></property>
+          <item>
+           <widget class="QLabel" name="check_hint">
+            <property name="text"><string>Картки з перевищеним кредитом буде заблоковано.</string></property>
+            <property name="role" stdset="0"><string notr="true">hint</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="h_spacer_14">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="check_cards_button">
+            <property name="text"><string>Перевірити всі картки</string></property>
+            <property name="role" stdset="0"><string notr="true">secondary</string></property>
+            <property name="toolTip"><string>Administrator::CheckAllCards – перевірка кредитного ліміту кожної картки</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bottom_layout">
+     <property name="spacing"><number>10</number></property>
+     <item>
+      <spacer name="h_spacer_15">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="close_button">
+       <property name="text"><string>Закрити</string></property>
+       <property name="role" stdset="0"><string notr="true">secondary</string></property>
+       <property name="toolTip"><string>Закрити вікно (Esc)</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="submit_request_button">
+       <property name="text"><string>Подати запит</string></property>
+       <property name="role" stdset="0"><string notr="true">primary</string></property>
+       <property name="toolTip"><string>Administrator::ReviewLimitRequest – затвердити або відхилити</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>client_combo</tabstop>
+  <tabstop>new_limit_spin</tabstop>
+  <tabstop>cards_table</tabstop>
+  <tabstop>check_cards_button</tabstop>
+  <tabstop>close_button</tabstop>
+  <tabstop>submit_request_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

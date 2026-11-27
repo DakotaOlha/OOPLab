@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ClientDialog</class>
+ <widget class="QDialog" name="ClientDialog">
+  <property name="minimumSize"><size><width>480</width><height>0</height></size></property>
+  <property name="windowTitle"><string>Новий клієнт</string></property>
+  <property name="modal"><bool>true</bool></property>
+  <layout class="QVBoxLayout" name="root_layout">
+   <property name="spacing"><number>12</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <item>
+    <widget class="QLabel" name="title_label">
+     <property name="text"><string>Новий клієнт</string></property>
+     <property name="role" stdset="0"><string notr="true">dialog_title</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="person_title">
+     <property name="text"><string>Клієнт</string></property>
+     <property name="role" stdset="0"><string notr="true">section</string></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QFormLayout" name="person_form">
+     <property name="horizontalSpacing"><number>10</number></property>
+     <property name="verticalSpacing"><number>10</number></property>
+     <property name="labelAlignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+     <item row="0" column="0">
+      <widget class="QLabel" name="first_name_caption">
+       <property name="text"><string>Ім'я:</string></property>
+       <property name="buddy"><cstring>first_name_edit</cstring></property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QLineEdit" name="first_name_edit">
+       <property name="placeholderText"><string>Обов'язково</string></property>
+       <property name="maxLength"><number>40</number></property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="last_name_caption">
+       <property name="text"><string>Прізвище:</string></property>
+       <property name="buddy"><cstring>last_name_edit</cstring></property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLineEdit" name="last_name_edit">
+       <property name="placeholderText"><string>Обов'язково</string></property>
+       <property name="maxLength"><number>40</number></property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="phone_caption">
+       <property name="text"><string>Телефон:</string></property>
+       <property name="buddy"><cstring>phone_edit</cstring></property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QLineEdit" name="phone_edit">
+       <property name="placeholderText"><string></string></property>
+       <property name="inputMask"><string notr="true">+38\0 99 999 99 99;_</string></property>
+       <property name="toolTip"><string>Мобільний номер у форматі +380 XX XXX XX XX</string></property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="account_caption">
+       <property name="text"><string>Рахунок (IBAN):</string></property>
+       <property name="buddy"><cstring>account_edit</cstring></property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QLineEdit" name="account_edit">
+       <property name="placeholderText"><string>UA…</string></property>
+       <property name="maxLength"><number>29</number></property>
+      </widget>
+     </item>
+     <item row="4" column="0">
+      <widget class="QLabel" name="balance_caption">
+       <property name="text"><string>Кошти на рахунку:</string></property>
+       <property name="buddy"><cstring>balance_spin</cstring></property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="QDoubleSpinBox" name="balance_spin">
+       <property name="decimals"><number>2</number></property>
+       <property name="minimum"><double>0.0</double></property>
+       <property name="maximum"><double>10000000.0</double></property>
+       <property name="singleStep"><double>500.0</double></property>
+       <property name="value"><double>0.0</double></property>
+       <property name="suffix"><string> грн</string></property>
+       <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+       <property name="groupSeparatorShown"><bool>true</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="card_title">
+     <property name="text"><string>Кредитна картка</string></property>
+     <property name="role" stdset="0"><string notr="true">section</string></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QFormLayout" name="card_form">
+     <property name="horizontalSpacing"><number>10</number></property>
+     <property name="verticalSpacing"><number>10</number></property>
+     <property name="labelAlignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+     <item row="0" column="0">
+      <widget class="QLabel" name="card_number_caption">
+       <property name="text"><string>Номер картки:</string></property>
+       <property name="buddy"><cstring>card_number_edit</cstring></property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QLineEdit" name="card_number_edit">
+       <property name="placeholderText"><string></string></property>
+       <property name="inputMask"><string notr="true">9999 9999 9999 9999;_</string></property>
+       <property name="toolTip"><string>16 цифр</string></property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="bank_caption">
+       <property name="text"><string>Банк:</string></property>
+       <property name="buddy"><cstring>bank_combo</cstring></property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QComboBox" name="bank_combo">
+       <property name="editable"><bool>true</bool></property>
+       <item>
+        <property name="text"><string>ПриватБанк</string></property>
+       </item>
+       <item>
+        <property name="text"><string>Монобанк</string></property>
+       </item>
+       <item>
+        <property name="text"><string>Ощадбанк</string></property>
+       </item>
+       <item>
+        <property name="text"><string>ПУМБ</string></property>
+       </item>
+       <item>
+        <property name="text"><string>Райффайзен Банк</string></property>
+       </item>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="card_type_caption">
+       <property name="text"><string>Платіжна система:</string></property>
+       <property name="buddy"><cstring>card_type_combo</cstring></property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QComboBox" name="card_type_combo">
+       <item>
+        <property name="text"><string>Visa</string></property>
+       </item>
+       <item>
+        <property name="text"><string>Mastercard</string></property>
+       </item>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="expiry_caption">
+       <property name="text"><string>Діє до (рік):</string></property>
+       <property name="buddy"><cstring>expiry_spin</cstring></property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QSpinBox" name="expiry_spin">
+       <property name="minimum"><number>2026</number></property>
+       <property name="maximum"><number>2045</number></property>
+       <property name="value"><number>2030</number></property>
+       <property name="suffix"><string></string></property>
+       <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+       <property name="toolTip"><string>Не раніше поточного року</string></property>
+      </widget>
+     </item>
+     <item row="4" column="0">
+      <widget class="QLabel" name="limit_caption">
+       <property name="text"><string>Кредитний ліміт:</string></property>
+       <property name="buddy"><cstring>limit_spin</cstring></property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="QDoubleSpinBox" name="limit_spin">
+       <property name="decimals"><number>2</number></property>
+       <property name="minimum"><double>0.0</double></property>
+       <property name="maximum"><double>1000000.0</double></property>
+       <property name="singleStep"><double>1000.0</double></property>
+       <property name="value"><double>10000.0</double></property>
+       <property name="suffix"><string> грн</string></property>
+       <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+       <property name="groupSeparatorShown"><bool>true</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="hint_label">
+     <property name="text"><string></string></property>
+     <property name="role" stdset="0"><string notr="true">hint</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="v_spacer_24">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bottom_layout">
+     <property name="spacing"><number>10</number></property>
+     <item>
+      <spacer name="h_spacer_25">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="cancel_button">
+       <property name="text"><string>Скасувати</string></property>
+       <property name="role" stdset="0"><string notr="true">secondary</string></property>
+       <property name="toolTip"><string>Закрити без змін (Esc)</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="ok_button">
+       <property name="text"><string>Створити</string></property>
+       <property name="default"><bool>true</bool></property>
+       <property name="role" stdset="0"><string notr="true">primary</string></property>
+       <property name="toolTip"><string>Підтвердити (Enter)</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>first_name_edit</tabstop>
+  <tabstop>last_name_edit</tabstop>
+  <tabstop>phone_edit</tabstop>
+  <tabstop>account_edit</tabstop>
+  <tabstop>balance_spin</tabstop>
+  <tabstop>card_number_edit</tabstop>
+  <tabstop>bank_combo</tabstop>
+  <tabstop>card_type_combo</tabstop>
+  <tabstop>expiry_spin</tabstop>
+  <tabstop>limit_spin</tabstop>
+  <tabstop>ok_button</tabstop>
+  <tabstop>cancel_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

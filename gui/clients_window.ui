@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ClientsWindow</class>
+ <widget class="QWidget" name="ClientsWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1160</width><height>620</height></rect></property>
+  <property name="minimumSize"><size><width>1000</width><height>540</height></size></property>
+  <property name="windowTitle"><string>Клієнти та картки</string></property>
+  <layout class="QVBoxLayout" name="root_layout" stretch="0,1,0">
+   <property name="spacing"><number>14</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <item>
+    <layout class="QVBoxLayout" name="header_layout">
+     <property name="spacing"><number>4</number></property>
+     <item>
+      <widget class="QLabel" name="title_label">
+       <property name="text"><string>Клієнти та картки</string></property>
+       <property name="role" stdset="0"><string notr="true">title</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="subtitle_label">
+       <property name="text"><string>Виберіть клієнта в таблиці, щоб виконати операцію з його карткою. Результат кожної дії з'являється в журналі головного вікна.</string></property>
+       <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+       <property name="wordWrap"><bool>true</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="content_layout" stretch="1,0">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <widget class="QTableWidget" name="clients_table">
+       <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+       <property name="alternatingRowColors"><bool>true</bool></property>
+       <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+       <property name="showGrid"><bool>false</bool></property>
+       <property name="wordWrap"><bool>false</bool></property>
+       <property name="cornerButtonEnabled"><bool>false</bool></property>
+       <property name="toolTip"><string>Клієнти банку та їхні картки. Подвійний клік – поповнення картки</string></property>
+       <column>
+        <property name="text"><string>ID</string></property>
+       </column>
+       <column>
+        <property name="text"><string>Клієнт</string></property>
+       </column>
+       <column>
+        <property name="text"><string>Рахунок, грн</string></property>
+       </column>
+       <column>
+        <property name="text"><string>Картка</string></property>
+       </column>
+       <column>
+        <property name="text"><string>Баланс, грн</string></property>
+       </column>
+       <column>
+        <property name="text"><string>Ліміт, грн</string></property>
+       </column>
+       <column>
+        <property name="text"><string>Діє до</string></property>
+       </column>
+       <column>
+        <property name="text"><string>Стан</string></property>
+       </column>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="actions_card">
+       <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+       <property name="role" stdset="0"><string notr="true">card</string></property>
+       <property name="minimumSize"><size><width>250</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
+       <layout class="QVBoxLayout" name="actions_layout">
+        <property name="spacing"><number>8</number></property>
+        <property name="leftMargin"><number>16</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>16</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="selected_title">
+          <property name="text"><string>Вибраний клієнт</string></property>
+          <property name="role" stdset="0"><string notr="true">section</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="selected_label">
+          <property name="text"><string>Нічого не вибрано</string></property>
+          <property name="role" stdset="0"><string notr="true">hint</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="funds_caption">
+          <property name="text"><string>Кошти на картці</string></property>
+          <property name="role" stdset="0"><string notr="true">caption</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="top_up_button">
+          <property name="text"><string>Поповнити (+=)…</string></property>
+          <property name="role" stdset="0"><string notr="true">secondary</string></property>
+          <property name="toolTip"><string>Зарахувати кошти на картку: CreditCard::operator+=</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pay_button">
+          <property name="text"><string>Оплатити (−=)…</string></property>
+          <property name="role" stdset="0"><string notr="true">secondary</string></property>
+          <property name="toolTip"><string>Списати кошти з картки з урахуванням ліміту: CreditCard::operator-=</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="transfer_button">
+          <property name="text"><string>Переказ…</string></property>
+          <property name="role" stdset="0"><string notr="true">secondary</string></property>
+          <property name="toolTip"><string>Переказ іншому клієнту з рахунку або з картки</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="expiry_caption">
+          <property name="text"><string>Строк дії</string></property>
+          <property name="role" stdset="0"><string notr="true">caption</string></property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="expiry_layout">
+          <property name="spacing"><number>8</number></property>
+          <item>
+           <widget class="QPushButton" name="shorten_button">
+            <property name="text"><string>−1 рік (−−)</string></property>
+            <property name="role" stdset="0"><string notr="true">secondary</string></property>
+            <property name="toolTip"><string>Скоротити строк дії на рік: --card</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="extend_button">
+            <property name="text"><string>+1 рік (++)</string></property>
+            <property name="role" stdset="0"><string notr="true">secondary</string></property>
+            <property name="toolTip"><string>Продовжити строк дії на рік: ++card</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="limit_caption">
+          <property name="text"><string>Кредитний ліміт</string></property>
+          <property name="role" stdset="0"><string notr="true">caption</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="limit_button">
+          <property name="text"><string>Змінити ліміт (×=)…</string></property>
+          <property name="role" stdset="0"><string notr="true">secondary</string></property>
+          <property name="toolTip"><string>Помножити кредитний ліміт на коефіцієнт: CreditCard::operator*=</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="security_caption">
+          <property name="text"><string>Безпека</string></property>
+          <property name="role" stdset="0"><string notr="true">caption</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="block_button">
+          <property name="text"><string>Заблокувати</string></property>
+          <property name="role" stdset="0"><string notr="true">danger</string></property>
+          <property name="toolTip"><string>Заблокувати або розблокувати картку</string></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="v_spacer_5">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bottom_layout">
+     <property name="spacing"><number>10</number></property>
+     <item>
+      <widget class="QLabel" name="commission_caption">
+       <property name="text"><string>Комісія за переказ з рахунку:</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDoubleSpinBox" name="commission_spin">
+       <property name="decimals"><number>2</number></property>
+       <property name="minimum"><double>0.0</double></property>
+       <property name="maximum"><double>10.0</double></property>
+       <property name="singleStep"><double>0.1</double></property>
+       <property name="value"><double>0.0</double></property>
+       <property name="suffix"><string> %</string></property>
+       <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+       <property name="groupSeparatorShown"><bool>true</bool></property>
+       <property name="toolTip"><string>Спільна для всіх клієнтів комісія: Client::set_commission_percent</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="h_spacer_6">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="close_button">
+       <property name="text"><string>Закрити</string></property>
+       <property name="role" stdset="0"><string notr="true">secondary</string></property>
+       <property name="toolTip"><string>Закрити вікно (Esc)</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="add_client_button">
+       <property name="text"><string>Новий клієнт…</string></property>
+       <property name="role" stdset="0"><string notr="true">primary</string></property>
+       <property name="toolTip"><string>Додати клієнта з карткою (Ctrl+N)</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>clients_table</tabstop>
+  <tabstop>top_up_button</tabstop>
+  <tabstop>pay_button</tabstop>
+  <tabstop>transfer_button</tabstop>
+  <tabstop>shorten_button</tabstop>
+  <tabstop>extend_button</tabstop>
+  <tabstop>limit_button</tabstop>
+  <tabstop>block_button</tabstop>
+  <tabstop>commission_spin</tabstop>
+  <tabstop>close_button</tabstop>
+  <tabstop>add_client_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

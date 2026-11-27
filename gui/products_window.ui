@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ProductsWindow</class>
+ <widget class="QWidget" name="ProductsWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1100</width><height>640</height></rect></property>
+  <property name="minimumSize"><size><width>940</width><height>560</height></size></property>
+  <property name="windowTitle"><string>Фінансові продукти</string></property>
+  <layout class="QVBoxLayout" name="root_layout" stretch="0,1,0">
+   <property name="spacing"><number>14</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <item>
+    <layout class="QVBoxLayout" name="header_layout">
+     <property name="spacing"><number>4</number></property>
+     <item>
+      <widget class="QLabel" name="title_label">
+       <property name="text"><string>Фінансові продукти</string></property>
+       <property name="role" stdset="0"><string notr="true">title</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="subtitle_label">
+       <property name="text"><string>Масив динамічних продуктів ProductStore (місткість 32). Один вказівник FinancialProduct* – різна поведінка кожного типу.</string></property>
+       <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+       <property name="wordWrap"><bool>true</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="content_layout" stretch="1,0">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <layout class="QVBoxLayout" name="left_layout">
+       <property name="spacing"><number>10</number></property>
+       <item>
+        <widget class="QTableWidget" name="products_table">
+         <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+         <property name="showGrid"><bool>false</bool></property>
+         <property name="wordWrap"><bool>false</bool></property>
+         <property name="cornerButtonEnabled"><bool>false</bool></property>
+         <property name="toolTip"><string>Продукти з масиву ProductStore; тип і вартість – віртуальні TypeName() і MonthlyCost()</string></property>
+         <column>
+          <property name="text"><string>№</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Тип продукту</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Власник</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Рік</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Вартість, грн/міс.</string></property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="threshold_layout">
+         <property name="spacing"><number>10</number></property>
+         <item>
+          <widget class="QLabel" name="threshold_caption">
+           <property name="text"><string>Видалити всі продукти з вартістю понад</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDoubleSpinBox" name="threshold_spin">
+           <property name="decimals"><number>2</number></property>
+           <property name="minimum"><double>-100000.0</double></property>
+           <property name="maximum"><double>1000000.0</double></property>
+           <property name="singleStep"><double>50.0</double></property>
+           <property name="value"><double>500.0</double></property>
+           <property name="suffix"><string> грн/міс.</string></property>
+           <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+           <property name="groupSeparatorShown"><bool>true</bool></property>
+           <property name="toolTip"><string>Поріг для ProductStore::Service_Dinamic</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="remove_expensive_button">
+           <property name="text"><string>Видалити за порогом</string></property>
+           <property name="role" stdset="0"><string notr="true">danger</string></property>
+           <property name="toolTip"><string>Видалити всі продукти, дорожчі за поріг (Service_Dinamic)</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="h_spacer_7">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QFrame" name="details_card">
+       <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+       <property name="role" stdset="0"><string notr="true">card</string></property>
+       <property name="minimumSize"><size><width>360</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>360</width><height>16777215</height></size></property>
+       <layout class="QVBoxLayout" name="details_layout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>16</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>16</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="describe_title">
+          <property name="text"><string>Опис продукту (Describe)</string></property>
+          <property name="role" stdset="0"><string notr="true">section</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="describe_text">
+          <property name="readOnly"><bool>true</bool></property>
+          <property name="role" stdset="0"><string notr="true">output</string></property>
+          <property name="placeholderText"><string>Виберіть продукт у таблиці</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="show_all_button">
+          <property name="text"><string>Показати всі (ShowAll)</string></property>
+          <property name="role" stdset="0"><string notr="true">secondary</string></property>
+          <property name="toolTip"><string>Статичний FinancialProduct::ShowAll() – реєстр усіх живих продуктів</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="delete_button">
+          <property name="text"><string>Видалити вибраний</string></property>
+          <property name="role" stdset="0"><string notr="true">danger</string></property>
+          <property name="toolTip"><string>Видалити продукт (ProductStore::RemoveDynamicById, Delete)</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bottom_layout">
+     <property name="spacing"><number>10</number></property>
+     <item>
+      <widget class="QLabel" name="capacity_label">
+       <property name="text"><string></string></property>
+       <property name="role" stdset="0"><string notr="true">hint</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="h_spacer_8">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="close_button">
+       <property name="text"><string>Закрити</string></property>
+       <property name="role" stdset="0"><string notr="true">secondary</string></property>
+       <property name="toolTip"><string>Закрити вікно (Esc)</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="add_product_button">
+       <property name="text"><string>Створити продукт…</string></property>
+       <property name="role" stdset="0"><string notr="true">primary</string></property>
+       <property name="toolTip"><string>Створити продукт будь-якого з 7 типів (Ctrl+N)</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>products_table</tabstop>
+  <tabstop>threshold_spin</tabstop>
+  <tabstop>remove_expensive_button</tabstop>
+  <tabstop>describe_text</tabstop>
+  <tabstop>show_all_button</tabstop>
+  <tabstop>delete_button</tabstop>
+  <tabstop>close_button</tabstop>
+  <tabstop>add_product_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

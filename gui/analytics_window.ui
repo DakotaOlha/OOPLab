@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AnalyticsWindow</class>
+ <widget class="QWidget" name="AnalyticsWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1080</width><height>640</height></rect></property>
+  <property name="minimumSize"><size><width>940</width><height>560</height></size></property>
+  <property name="windowTitle"><string>Аналітика платежів</string></property>
+  <layout class="QVBoxLayout" name="root_layout" stretch="0,1,0">
+   <property name="spacing"><number>14</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <item>
+    <layout class="QVBoxLayout" name="header_layout">
+     <property name="spacing"><number>4</number></property>
+     <item>
+      <widget class="QLabel" name="title_label">
+       <property name="text"><string>Аналітика платежів (STL)</string></property>
+       <property name="role" stdset="0"><string notr="true">title</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="subtitle_label">
+       <property name="text"><string>Алгоритми sort, copy_if, count_if, accumulate, transform, контейнер priority_queue і власні функтори ЛР7.</string></property>
+       <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+       <property name="wordWrap"><bool>true</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="content_layout" stretch="0,1">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <widget class="QFrame" name="params_card">
+       <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+       <property name="role" stdset="0"><string notr="true">card</string></property>
+       <property name="minimumSize"><size><width>340</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>340</width><height>16777215</height></size></property>
+       <layout class="QVBoxLayout" name="params_layout">
+        <property name="spacing"><number>12</number></property>
+        <property name="leftMargin"><number>16</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>16</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="params_title">
+          <property name="text"><string>Параметри</string></property>
+          <property name="role" stdset="0"><string notr="true">section</string></property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QFormLayout" name="params_form">
+          <property name="horizontalSpacing"><number>10</number></property>
+          <property name="verticalSpacing"><number>10</number></property>
+          <property name="labelAlignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="sort_caption">
+            <property name="text"><string>Сортування:</string></property>
+            <property name="buddy"><cstring>sort_combo</cstring></property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="sort_combo">
+            <property name="toolTip"><string>Компаратор для std::sort</string></property>
+            <item>
+             <property name="text"><string>За датою (EarlierDate)</string></property>
+            </item>
+            <item>
+             <property name="text"><string>За сумою ↑ (operator&lt;)</string></property>
+            </item>
+            <item>
+             <property name="text"><string>За сумою ↓ (std::greater)</string></property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="min_caption">
+            <property name="text"><string>Сума від:</string></property>
+            <property name="buddy"><cstring>min_spin</cstring></property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QDoubleSpinBox" name="min_spin">
+            <property name="decimals"><number>2</number></property>
+            <property name="minimum"><double>0.0</double></property>
+            <property name="maximum"><double>1000000.0</double></property>
+            <property name="singleStep"><double>100.0</double></property>
+            <property name="value"><double>0.0</double></property>
+            <property name="suffix"><string> грн</string></property>
+            <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+            <property name="groupSeparatorShown"><bool>true</bool></property>
+            <property name="toolTip"><string>Нижня межа AmountInRange</string></property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="max_caption">
+            <property name="text"><string>Сума до:</string></property>
+            <property name="buddy"><cstring>max_spin</cstring></property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QDoubleSpinBox" name="max_spin">
+            <property name="decimals"><number>2</number></property>
+            <property name="minimum"><double>0.0</double></property>
+            <property name="maximum"><double>1000000.0</double></property>
+            <property name="singleStep"><double>100.0</double></property>
+            <property name="value"><double>10000.0</double></property>
+            <property name="suffix"><string> грн</string></property>
+            <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+            <property name="groupSeparatorShown"><bool>true</bool></property>
+            <property name="toolTip"><string>Верхня межа AmountInRange</string></property>
+           </widget>
+          </item>
+          <item row="3" column="0" rowspan="1" colspan="2">
+           <widget class="QCheckBox" name="range_check">
+            <property name="text"><string>Лише платежі в діапазоні</string></property>
+            <property name="checked"><bool>true</bool></property>
+            <property name="toolTip"><string>std::copy_if з предикатом AmountInRange</string></property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="top_caption">
+            <property name="text"><string>Топ-N:</string></property>
+            <property name="buddy"><cstring>top_spin</cstring></property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QSpinBox" name="top_spin">
+            <property name="minimum"><number>1</number></property>
+            <property name="maximum"><number>10</number></property>
+            <property name="value"><number>3</number></property>
+            <property name="suffix"><string></string></property>
+            <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+            <property name="toolTip"><string>Скільки найбільших платежів взяти з priority_queue</string></property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="commission_caption">
+            <property name="text"><string>Комісія:</string></property>
+            <property name="buddy"><cstring>commission_spin</cstring></property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QDoubleSpinBox" name="commission_spin">
+            <property name="decimals"><number>2</number></property>
+            <property name="minimum"><double>0.0</double></property>
+            <property name="maximum"><double>10.0</double></property>
+            <property name="singleStep"><double>0.1</double></property>
+            <property name="value"><double>1.5</double></property>
+            <property name="suffix"><string> %</string></property>
+            <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+            <property name="groupSeparatorShown"><bool>true</bool></property>
+            <property name="toolTip"><string>Ставка функтора CommissionCalculator для std::transform</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="params_hint">
+          <property name="text"><string>Дані беруться з History&lt;PaymentRecord&gt; і копіюються у std::vector; оригінальна історія не змінюється.</string></property>
+          <property name="role" stdset="0"><string notr="true">hint</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="v_spacer_16">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="results_layout">
+       <property name="spacing"><number>10</number></property>
+       <item>
+        <layout class="QHBoxLayout" name="metrics_layout">
+         <property name="spacing"><number>12</number></property>
+         <item>
+          <widget class="QFrame" name="count_card">
+           <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="count_layout">
+            <property name="spacing"><number>2</number></property>
+            <property name="leftMargin"><number>14</number></property>
+            <property name="topMargin"><number>10</number></property>
+            <property name="rightMargin"><number>14</number></property>
+            <property name="bottomMargin"><number>10</number></property>
+            <item>
+             <widget class="QLabel" name="count_caption">
+              <property name="text"><string>Платежів (count_if)</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="count_value">
+              <property name="text"><string>—</string></property>
+              <property name="role" stdset="0"><string notr="true">metric_small</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="sum_card">
+           <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="sum_layout">
+            <property name="spacing"><number>2</number></property>
+            <property name="leftMargin"><number>14</number></property>
+            <property name="topMargin"><number>10</number></property>
+            <property name="rightMargin"><number>14</number></property>
+            <property name="bottomMargin"><number>10</number></property>
+            <item>
+             <widget class="QLabel" name="sum_caption">
+              <property name="text"><string>Сума (accumulate)</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sum_value">
+              <property name="text"><string>—</string></property>
+              <property name="role" stdset="0"><string notr="true">metric_small</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="fee_card">
+           <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="fee_layout">
+            <property name="spacing"><number>2</number></property>
+            <property name="leftMargin"><number>14</number></property>
+            <property name="topMargin"><number>10</number></property>
+            <property name="rightMargin"><number>14</number></property>
+            <property name="bottomMargin"><number>10</number></property>
+            <item>
+             <widget class="QLabel" name="fee_caption">
+              <property name="text"><string>Комісія (transform)</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="fee_value">
+              <property name="text"><string>—</string></property>
+              <property name="role" stdset="0"><string notr="true">metric_small</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="result_table">
+         <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+         <property name="showGrid"><bool>false</bool></property>
+         <property name="wordWrap"><bool>false</bool></property>
+         <property name="cornerButtonEnabled"><bool>false</bool></property>
+         <property name="toolTip"><string>Результат: copy_if → sort → transform</string></property>
+         <column>
+          <property name="text"><string>Дата</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Відправник</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Тип</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Сума, грн</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Комісія, грн</string></property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="top_title">
+         <property name="text"><string>Найбільші платежі (priority_queue)</string></property>
+         <property name="role" stdset="0"><string notr="true">section</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QListWidget" name="top_list">
+         <property name="maximumSize"><size><width>16777215</width><height>120</height></size></property>
+         <property name="toolTip"><string>Вершини std::priority_queue&lt;PaymentRecord&gt; після кожного pop()</string></property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bottom_layout">
+     <property name="spacing"><number>10</number></property>
+     <item>
+      <widget class="QPushButton" name="reset_button">
+       <property name="text"><string>Скинути</string></property>
+       <property name="role" stdset="0"><string notr="true">secondary</string></property>
+       <property name="toolTip"><string>Повернути параметри за замовчуванням</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="h_spacer_17">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="close_button">
+       <property name="text"><string>Закрити</string></property>
+       <property name="role" stdset="0"><string notr="true">secondary</string></property>
+       <property name="toolTip"><string>Закрити вікно (Esc)</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="apply_button">
+       <property name="text"><string>Обчислити</string></property>
+       <property name="role" stdset="0"><string notr="true">primary</string></property>
+       <property name="toolTip"><string>Виконати алгоритми STL з вибраними параметрами (Enter)</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>sort_combo</tabstop>
+  <tabstop>min_spin</tabstop>
+  <tabstop>max_spin</tabstop>
+  <tabstop>range_check</tabstop>
+  <tabstop>top_spin</tabstop>
+  <tabstop>commission_spin</tabstop>
+  <tabstop>result_table</tabstop>
+  <tabstop>top_list</tabstop>
+  <tabstop>reset_button</tabstop>
+  <tabstop>close_button</tabstop>
+  <tabstop>apply_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

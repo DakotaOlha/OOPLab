@@ -1,0 +1,451 @@
+/* Лабораторна робота №8, третій рівень, варіант 14 «Система Платежі».
+   ЛР8 п.2: єдиний файл стилів застосунку (палітра, типографіка, форма). */
+
+/* ---------- Основа ---------- */
+* {
+    font-family: "Segoe UI";
+    font-size: 10pt;
+    color: #013220;
+}
+
+QMainWindow, QDialog, QWidget#ClientsWindow, QWidget#ProductsWindow,
+QWidget#OrdersPaymentsWindow, QWidget#AdministratorWindow,
+QWidget#AnalyticsWindow, QWidget#FilesWindow {
+    background: #c8e0c9;
+}
+
+QToolTip {
+    background: #013220;
+    color: #c8e0c9;
+    border: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+/* ---------- Заголовки й підписи ---------- */
+QLabel[role="title"] {
+    font-size: 16pt;
+    font-weight: 600;
+}
+QLabel[role="dialog_title"] {
+    font-size: 14pt;
+    font-weight: 600;
+}
+QLabel[role="subtitle"] {
+    color: #2c4f3b;
+}
+QLabel[role="section"] {
+    font-size: 11pt;
+    font-weight: 600;
+}
+QLabel[role="caption"] {
+    color: #2c4f3b;
+    font-size: 9pt;
+    font-weight: 600;
+    padding-top: 4px;
+}
+QLabel[role="hint"] {
+    color: #3d5c48;
+}
+QLabel[role="value"] {
+    font-weight: 600;
+}
+QLabel[role="metric"] {
+    color: #4d0500;
+    font-size: 19pt;
+    font-weight: 600;
+}
+QLabel[role="metric_small"] {
+    color: #4d0500;
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+/* Повідомлення про результат: успіх – темно-зелений, помилка – акцент. */
+QLabel[role="result"] {
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+QLabel[role="result"][state="success"] {
+    background: #e6f1e6;
+    color: #013220;
+    border-left: 4px solid #013220;
+}
+QLabel[role="result"][state="error"] {
+    background: #f6e9e7;
+    color: #4d0500;
+    border-left: 4px solid #4d0500;
+}
+
+/* ---------- Картки ---------- */
+QFrame[role="card"] {
+    background: #ffffff;
+    border-radius: 8px;
+}
+QFrame[role="card"] QLabel {
+    background: transparent;
+}
+
+/* ---------- Бічна панель навігації ---------- */
+QFrame[role="sidebar"] {
+    background: #013220;
+}
+QFrame[role="sidebar"] QLabel {
+    color: #c8e0c9;
+    background: transparent;
+}
+QLabel[role="brand"] {
+    font-size: 15pt;
+    font-weight: 600;
+    padding-left: 10px;
+}
+QLabel[role="brand_caption"] {
+    font-size: 9pt;
+    padding-left: 10px;
+}
+QPushButton[role="nav"] {
+    color: #c8e0c9;
+    background: transparent;
+    border: none;
+    border-left: 4px solid transparent;
+    border-radius: 0;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 10.5pt;
+}
+QPushButton[role="nav"]:hover {
+    background: #0b4530;
+}
+QPushButton[role="nav"]:checked {
+    background: #4d0500;
+    border-left: 4px solid #c8e0c9;
+    font-weight: 600;
+}
+QPushButton[role="nav"]:focus {
+    border-left: 4px solid #c8e0c9;
+}
+
+/* ---------- Кнопки ---------- */
+QPushButton {
+    background: transparent;
+    color: #013220;
+    border: 1px solid #013220;
+    border-radius: 6px;
+    padding: 7px 16px;
+    min-height: 20px;
+    min-width: 72px;
+}
+QPushButton:hover {
+    background: #e6f1e6;
+}
+QPushButton[role="primary"] {
+    background: #4d0500;
+    color: #c8e0c9;
+    border: 1px solid #4d0500;
+    font-weight: 600;
+}
+QPushButton[role="primary"]:hover {
+    background: #6e0f07;
+    border-color: #6e0f07;
+}
+QPushButton[role="primary"]:pressed {
+    background: #330300;
+    border-color: #330300;
+}
+QPushButton[role="secondary"] {
+    background: transparent;
+    color: #013220;
+    border: 1px solid #013220;
+}
+QPushButton[role="secondary"]:hover {
+    background: #e6f1e6;
+}
+QPushButton[role="secondary"]:pressed {
+    background: #b5d1b7;
+}
+QPushButton[role="danger"] {
+    background: transparent;
+    color: #4d0500;
+    border: 1px solid #4d0500;
+}
+QPushButton[role="danger"]:hover {
+    background: #f6e9e7;
+}
+QPushButton[role="danger"]:pressed {
+    background: #ecd3cf;
+}
+QFrame[role="card"] QPushButton[role="secondary"]:hover,
+QFrame[role="card"] QPushButton[role="danger"]:hover {
+    background: #e6f1e6;
+}
+QPushButton:focus {
+    outline: none;
+}
+QPushButton[role="primary"]:focus {
+    border: 2px solid #013220;
+}
+QPushButton[role="secondary"]:focus,
+QPushButton[role="danger"]:focus {
+    border-width: 2px;
+}
+QPushButton:disabled,
+QPushButton[role="primary"]:disabled,
+QPushButton[role="secondary"]:disabled,
+QPushButton[role="danger"]:disabled {
+    background: #a9bfaa;
+    color: #5f6f60;
+    border: 1px solid #a9bfaa;
+}
+
+/* ---------- Поля введення ---------- */
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QPlainTextEdit, QListWidget {
+    background: #ffffff;
+    border: 1px solid #8fb092;
+    border-radius: 6px;
+    padding: 6px 8px;
+    selection-background-color: #4d0500;
+    selection-color: #c8e0c9;
+}
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus,
+QPlainTextEdit:focus, QListWidget:focus {
+    border: 2px solid #4d0500;
+    padding: 5px 7px;
+}
+QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled,
+QComboBox:disabled {
+    background: #a9bfaa;
+    color: #5f6f60;
+    border-color: #a9bfaa;
+}
+QSpinBox, QDoubleSpinBox {
+    padding-right: 22px;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button,
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    width: 18px;
+    border: none;
+    background: transparent;
+}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    image: url(:/icons/chevron_up.svg);
+    width: 10px;
+    height: 10px;
+}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    image: url(:/icons/chevron_down.svg);
+    width: 10px;
+    height: 10px;
+}
+QComboBox {
+    padding-right: 26px;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+QComboBox::down-arrow {
+    image: url(:/icons/chevron_down.svg);
+    width: 12px;
+    height: 12px;
+}
+QComboBox QAbstractItemView {
+    background: #ffffff;
+    border: 1px solid #8fb092;
+    selection-background-color: #4d0500;
+    selection-color: #c8e0c9;
+    outline: none;
+}
+QCheckBox {
+    spacing: 8px;
+}
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #013220;
+    border-radius: 4px;
+    background: #ffffff;
+}
+QCheckBox::indicator:checked {
+    background: #4d0500;
+    border-color: #4d0500;
+    image: url(:/icons/check.svg);
+}
+QCheckBox::indicator:focus {
+    border: 2px solid #4d0500;
+}
+
+QPlainTextEdit[role="log"] {
+    font-family: "Consolas";
+    font-size: 9pt;
+    border-radius: 8px;
+    border-color: #ffffff;
+}
+QPlainTextEdit[role="output"] {
+    font-family: "Consolas";
+    font-size: 9pt;
+    background: #f4f9f4;
+    border-color: #d2e3d3;
+}
+
+QGroupBox {
+    font-weight: 600;
+    border: 1px solid #a9c7ab;
+    border-radius: 8px;
+    margin-top: 12px;
+    padding-top: 8px;
+    background: #ffffff;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 6px;
+    background: #c8e0c9;
+    border-radius: 4px;
+}
+
+/* ---------- Таблиці й списки ---------- */
+QTableWidget {
+    background: #ffffff;
+    alternate-background-color: #e6f1e6;
+    border: none;
+    border-radius: 8px;
+    gridline-color: transparent;
+    selection-background-color: #4d0500;
+    selection-color: #c8e0c9;
+    outline: none;
+}
+QTableWidget::item {
+    padding: 0 8px;
+    border: none;
+}
+QTableWidget::item:selected {
+    background: #4d0500;
+    color: #c8e0c9;
+}
+QHeaderView {
+    background: transparent;
+}
+QHeaderView::section {
+    background: #013220;
+    color: #c8e0c9;
+    font-weight: 600;
+    padding: 7px 8px;
+    border: none;
+    border-right: 1px solid #0b4530;
+}
+QHeaderView::section:first {
+    border-top-left-radius: 8px;
+}
+QHeaderView::section:last {
+    border-top-right-radius: 8px;
+    border-right: none;
+}
+QListWidget::item {
+    padding: 4px 6px;
+}
+QListWidget::item:selected {
+    background: #4d0500;
+    color: #c8e0c9;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: #a9c7ab;
+    border-radius: 3px;
+    min-height: 24px;
+}
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:horizontal {
+    background: #a9c7ab;
+    border-radius: 3px;
+    min-width: 24px;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: transparent;
+}
+
+/* ---------- Вкладки ---------- */
+QTabWidget::pane {
+    border: none;
+}
+QTabBar::tab {
+    background: transparent;
+    color: #2c4f3b;
+    padding: 8px 18px;
+    margin-right: 4px;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+}
+QTabBar::tab:hover {
+    color: #013220;
+    border-bottom: 3px solid #8fb092;
+}
+QTabBar::tab:selected {
+    color: #4d0500;
+    border-bottom: 3px solid #4d0500;
+}
+
+/* ---------- Меню і панель стану ---------- */
+QMenuBar {
+    background: #013220;
+    color: #c8e0c9;
+    padding: 2px 6px;
+}
+QMenuBar::item {
+    background: transparent;
+    color: #c8e0c9;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+QMenuBar::item:selected {
+    background: #0b4530;
+}
+QMenu {
+    background: #ffffff;
+    border: 1px solid #a9c7ab;
+    padding: 4px;
+}
+QMenu::item {
+    padding: 6px 28px 6px 14px;
+    border-radius: 4px;
+}
+QMenu::item:selected {
+    background: #4d0500;
+    color: #c8e0c9;
+}
+QMenu::separator {
+    height: 1px;
+    background: #d2e3d3;
+    margin: 4px 8px;
+}
+QStatusBar {
+    background: #013220;
+    color: #c8e0c9;
+}
+QStatusBar QLabel {
+    color: #c8e0c9;
+    padding: 0 8px;
+}
+QStatusBar::item {
+    border: none;
+}
+
+QMessageBox {
+    background: #ffffff;
+}
+QMessageBox QLabel {
+    color: #013220;
+}

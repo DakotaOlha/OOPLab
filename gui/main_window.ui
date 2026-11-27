@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1240</width><height>780</height></rect></property>
+  <property name="minimumSize"><size><width>1060</width><height>680</height></size></property>
+  <property name="windowTitle"><string>Система Платежі</string></property>
+  <widget class="QWidget" name="central_widget">
+   <layout class="QHBoxLayout" name="central_layout" stretch="0,1">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+    <item>
+     <widget class="QFrame" name="sidebar">
+      <property name="minimumSize"><size><width>210</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>210</width><height>16777215</height></size></property>
+      <property name="role" stdset="0"><string notr="true">sidebar</string></property>
+      <layout class="QVBoxLayout" name="sidebar_layout">
+       <property name="spacing"><number>4</number></property>
+       <property name="leftMargin"><number>12</number></property>
+       <property name="topMargin"><number>20</number></property>
+       <property name="rightMargin"><number>12</number></property>
+       <property name="bottomMargin"><number>16</number></property>
+       <item>
+        <widget class="QLabel" name="brand_label">
+         <property name="text"><string>Система
+Платежі</string></property>
+         <property name="role" stdset="0"><string notr="true">brand</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="brand_caption">
+         <property name="text"><string>ЛР8 · варіант 14</string></property>
+         <property name="role" stdset="0"><string notr="true">brand_caption</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="v_spacer_1">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>18</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nav_overview_button">
+         <property name="text"><string>Огляд</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>true</bool></property>
+         <property name="focusPolicy"><enum>Qt::TabFocus</enum></property>
+         <property name="toolTip"><string>Огляд системи (Ctrl+0)</string></property>
+         <property name="role" stdset="0"><string notr="true">nav</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nav_clients_button">
+         <property name="text"><string>Клієнти</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>false</bool></property>
+         <property name="focusPolicy"><enum>Qt::TabFocus</enum></property>
+         <property name="toolTip"><string>Відкрити вікно «Клієнти» (Ctrl+1)</string></property>
+         <property name="role" stdset="0"><string notr="true">nav</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nav_products_button">
+         <property name="text"><string>Продукти</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>false</bool></property>
+         <property name="focusPolicy"><enum>Qt::TabFocus</enum></property>
+         <property name="toolTip"><string>Відкрити вікно «Продукти» (Ctrl+2)</string></property>
+         <property name="role" stdset="0"><string notr="true">nav</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nav_orders_button">
+         <property name="text"><string>Замовлення</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>false</bool></property>
+         <property name="focusPolicy"><enum>Qt::TabFocus</enum></property>
+         <property name="toolTip"><string>Відкрити вікно «Замовлення» (Ctrl+3)</string></property>
+         <property name="role" stdset="0"><string notr="true">nav</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nav_administrator_button">
+         <property name="text"><string>Адміністратор</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>false</bool></property>
+         <property name="focusPolicy"><enum>Qt::TabFocus</enum></property>
+         <property name="toolTip"><string>Відкрити вікно «Адміністратор» (Ctrl+4)</string></property>
+         <property name="role" stdset="0"><string notr="true">nav</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nav_analytics_button">
+         <property name="text"><string>Аналітика</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>false</bool></property>
+         <property name="focusPolicy"><enum>Qt::TabFocus</enum></property>
+         <property name="toolTip"><string>Відкрити вікно «Аналітика» (Ctrl+5)</string></property>
+         <property name="role" stdset="0"><string notr="true">nav</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nav_files_button">
+         <property name="text"><string>Файли</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>false</bool></property>
+         <property name="focusPolicy"><enum>Qt::TabFocus</enum></property>
+         <property name="toolTip"><string>Відкрити вікно «Файли» (Ctrl+6)</string></property>
+         <property name="role" stdset="0"><string notr="true">nav</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="v_spacer_2">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nav_about_button">
+         <property name="text"><string>Про програму</string></property>
+         <property name="toolTip"><string>Про програму (F1)</string></property>
+         <property name="role" stdset="0"><string notr="true">nav</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="overview_panel">
+      <layout class="QVBoxLayout" name="overview_layout" stretch="0,0,0,3,0,2">
+       <property name="spacing"><number>12</number></property>
+       <property name="leftMargin"><number>28</number></property>
+       <property name="topMargin"><number>22</number></property>
+       <property name="rightMargin"><number>28</number></property>
+       <property name="bottomMargin"><number>18</number></property>
+       <item>
+        <layout class="QVBoxLayout" name="header_layout">
+         <property name="spacing"><number>4</number></property>
+         <item>
+          <widget class="QLabel" name="title_label">
+           <property name="text"><string>Огляд системи платежів</string></property>
+           <property name="role" stdset="0"><string notr="true">title</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="subtitle_label">
+           <property name="text"><string></string></property>
+           <property name="role" stdset="0"><string notr="true">subtitle</string></property>
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="metrics_layout" stretch="2,2,3,3">
+         <property name="spacing"><number>14</number></property>
+         <item>
+          <widget class="QFrame" name="clients_metric_card">
+           <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="clients_metric_layout">
+            <property name="spacing"><number>2</number></property>
+            <property name="leftMargin"><number>16</number></property>
+            <property name="topMargin"><number>14</number></property>
+            <property name="rightMargin"><number>16</number></property>
+            <property name="bottomMargin"><number>14</number></property>
+            <item>
+             <widget class="QLabel" name="clients_metric_caption">
+              <property name="text"><string>Клієнти</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="clients_metric_value">
+              <property name="text"><string>—</string></property>
+              <property name="role" stdset="0"><string notr="true">metric</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="clients_metric_detail">
+              <property name="text"><string></string></property>
+              <property name="role" stdset="0"><string notr="true">hint</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="products_metric_card">
+           <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="products_metric_layout">
+            <property name="spacing"><number>2</number></property>
+            <property name="leftMargin"><number>16</number></property>
+            <property name="topMargin"><number>14</number></property>
+            <property name="rightMargin"><number>16</number></property>
+            <property name="bottomMargin"><number>14</number></property>
+            <item>
+             <widget class="QLabel" name="products_metric_caption">
+              <property name="text"><string>Фінансові продукти</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="products_metric_value">
+              <property name="text"><string>—</string></property>
+              <property name="role" stdset="0"><string notr="true">metric</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="products_metric_detail">
+              <property name="text"><string></string></property>
+              <property name="role" stdset="0"><string notr="true">hint</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="payments_metric_card">
+           <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="payments_metric_layout">
+            <property name="spacing"><number>2</number></property>
+            <property name="leftMargin"><number>16</number></property>
+            <property name="topMargin"><number>14</number></property>
+            <property name="rightMargin"><number>16</number></property>
+            <property name="bottomMargin"><number>14</number></property>
+            <item>
+             <widget class="QLabel" name="payments_metric_caption">
+              <property name="text"><string>Сума платежів</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="payments_metric_value">
+              <property name="text"><string>—</string></property>
+              <property name="role" stdset="0"><string notr="true">metric</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="payments_metric_detail">
+              <property name="text"><string></string></property>
+              <property name="role" stdset="0"><string notr="true">hint</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="alive_metric_card">
+           <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+           <property name="role" stdset="0"><string notr="true">card</string></property>
+           <layout class="QVBoxLayout" name="alive_metric_layout">
+            <property name="spacing"><number>2</number></property>
+            <property name="leftMargin"><number>16</number></property>
+            <property name="topMargin"><number>14</number></property>
+            <property name="rightMargin"><number>16</number></property>
+            <property name="bottomMargin"><number>14</number></property>
+            <item>
+             <widget class="QLabel" name="alive_metric_caption">
+              <property name="text"><string>Живі об'єкти</string></property>
+              <property name="role" stdset="0"><string notr="true">caption</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="alive_metric_value">
+              <property name="text"><string>—</string></property>
+              <property name="role" stdset="0"><string notr="true">metric</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="alive_metric_detail">
+              <property name="text"><string></string></property>
+              <property name="role" stdset="0"><string notr="true">hint</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="recent_header_layout">
+         <item>
+          <widget class="QLabel" name="recent_title">
+           <property name="text"><string>Останні платежі</string></property>
+           <property name="role" stdset="0"><string notr="true">section</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="h_spacer_3">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="open_payments_button">
+           <property name="text"><string>Усі платежі…</string></property>
+           <property name="role" stdset="0"><string notr="true">secondary</string></property>
+           <property name="toolTip"><string>Відкрити вікно «Замовлення та платежі»</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="recent_payments_table">
+         <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+         <property name="showGrid"><bool>false</bool></property>
+         <property name="wordWrap"><bool>false</bool></property>
+         <property name="cornerButtonEnabled"><bool>false</bool></property>
+         <property name="selectionMode"><enum>QAbstractItemView::NoSelection</enum></property>
+         <property name="focusPolicy"><enum>Qt::NoFocus</enum></property>
+         <property name="toolTip"><string>П'ять останніх записів History&lt;PaymentRecord&gt;</string></property>
+         <column>
+          <property name="text"><string>Дата</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Відправник</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Отримувач</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Тип</string></property>
+         </column>
+         <column>
+          <property name="text"><string>Сума, грн</string></property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="log_header_layout">
+         <property name="spacing"><number>10</number></property>
+         <item>
+          <widget class="QLabel" name="log_title">
+           <property name="text"><string>Журнал</string></property>
+           <property name="role" stdset="0"><string notr="true">section</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="log_hint">
+           <property name="text"><string>вивід std::cout класів ЛР3–ЛР7: конструктори, деструктори, результати операцій</string></property>
+           <property name="role" stdset="0"><string notr="true">hint</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="h_spacer_4">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="clear_log_button">
+           <property name="text"><string>Очистити</string></property>
+           <property name="role" stdset="0"><string notr="true">secondary</string></property>
+           <property name="toolTip"><string>Очистити журнал (дані не змінюються)</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="log_text">
+         <property name="readOnly"><bool>true</bool></property>
+         <property name="role" stdset="0"><string notr="true">log</string></property>
+         <property name="maximumBlockCount"><number>2000</number></property>
+         <property name="lineWrapMode"><enum>QPlainTextEdit::NoWrap</enum></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menu_bar">
+   <widget class="QMenu" name="file_menu">
+    <property name="title"><string>&amp;Файл</string></property>
+    <addaction name="save_product_action"/>
+    <addaction name="load_product_action"/>
+    <addaction name="separator"/>
+    <addaction name="exit_action"/>
+   </widget>
+   <widget class="QMenu" name="sections_menu">
+    <property name="title"><string>&amp;Розділи</string></property>
+    <addaction name="overview_action"/>
+    <addaction name="clients_action"/>
+    <addaction name="products_action"/>
+    <addaction name="orders_action"/>
+    <addaction name="administrator_action"/>
+    <addaction name="analytics_action"/>
+    <addaction name="files_action"/>
+   </widget>
+   <widget class="QMenu" name="help_menu">
+    <property name="title"><string>&amp;Довідка</string></property>
+    <addaction name="about_action"/>
+   </widget>
+   <addaction name="file_menu"/>
+   <addaction name="sections_menu"/>
+   <addaction name="help_menu"/>
+  </widget>
+  <widget class="QStatusBar" name="status_bar"/>
+  <action name="save_product_action">
+   <property name="text"><string>&amp;Зберегти продукт у файл…</string></property>
+   <property name="shortcut"><string>Ctrl+S</string></property>
+  </action>
+  <action name="load_product_action">
+   <property name="text"><string>&amp;Завантажити продукт з файлу…</string></property>
+   <property name="shortcut"><string>Ctrl+O</string></property>
+  </action>
+  <action name="exit_action">
+   <property name="text"><string>&amp;Вихід</string></property>
+   <property name="shortcut"><string>Ctrl+Q</string></property>
+  </action>
+  <action name="overview_action">
+   <property name="text"><string>&amp;Огляд</string></property>
+   <property name="shortcut"><string>Ctrl+0</string></property>
+  </action>
+  <action name="clients_action">
+   <property name="text"><string>&amp;Клієнти</string></property>
+   <property name="shortcut"><string>Ctrl+1</string></property>
+  </action>
+  <action name="products_action">
+   <property name="text"><string>&amp;Продукти</string></property>
+   <property name="shortcut"><string>Ctrl+2</string></property>
+  </action>
+  <action name="orders_action">
+   <property name="text"><string>&amp;Замовлення</string></property>
+   <property name="shortcut"><string>Ctrl+3</string></property>
+  </action>
+  <action name="administrator_action">
+   <property name="text"><string>&amp;Адміністратор</string></property>
+   <property name="shortcut"><string>Ctrl+4</string></property>
+  </action>
+  <action name="analytics_action">
+   <property name="text"><string>&amp;Аналітика</string></property>
+   <property name="shortcut"><string>Ctrl+5</string></property>
+  </action>
+  <action name="files_action">
+   <property name="text"><string>&amp;Файли</string></property>
+   <property name="shortcut"><string>Ctrl+6</string></property>
+  </action>
+  <action name="about_action">
+   <property name="text"><string>&amp;Про програму</string></property>
+   <property name="shortcut"><string>F1</string></property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
